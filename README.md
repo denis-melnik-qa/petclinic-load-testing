@@ -2,7 +2,7 @@
 
 [![Load test](https://github.com/denis-melnik-qa/petclinic-load-testing/actions/workflows/loadtest.yml/badge.svg?branch=main)](https://github.com/denis-melnik-qa/petclinic-load-testing/actions/workflows/loadtest.yml)
 
-A single-machine load-testing lab: Spring PetClinic + PostgreSQL in Docker Compose, tested with JMeter and monitored with Prometheus and Grafana. It contains a step-load capacity test, a 2-hour soak test, a before/after index experiment and a GitHub Actions smoke test
+A single-machine load-testing lab: Spring PetClinic + PostgreSQL in Docker Compose, tested with JMeter and monitored with Prometheus and Grafana. It contains a step-load capacity test, a 2-hour soak test, a before/after index experiment and a GitHub Actions smoke test.
 
 ## Goal
 
