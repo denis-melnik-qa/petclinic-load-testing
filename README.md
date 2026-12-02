@@ -8,6 +8,8 @@ The point of the project is the method: acceptance criteria fixed before the run
 
 ![Test bench architecture](docs/architecture.png)
 
+*Jmeter on the host drives the app over HTTP. The app talks to PostgreSQL over JDBC. Prometheus scrapes the app and postgres-exporter, Grafana reads from Prometheus.*
+
 ## Key results
 
 - **Capacity:** Lmax = 70 virtual users, L0 = 80 (first step that breaks p95 <= 1000 ms). Throughput peaks at about 157 req/s around 60 users. A 10-minute confirmation run at 70 users gave p95 851 ms and 0% errors.
@@ -21,7 +23,7 @@ The point of the project is the method: acceptance criteria fixed before the run
 | Document | What it is |
 |---|---|
 | [docs/methodology.md](docs/methodology.md) | goals, scope and risks, test types, acceptance criteria, test bench, load model, test data, monitoring |
-| [docs/report.md](docs/report.md) | what was run and what came out: scenarios, requests, tables, soak, soak with index, CI, open questions, screenshots |
+| [docs/report.md](docs/report.md) | what was run and what came out: scenarios, requests, tables, screenshots |
 
 ## Limitations
 
