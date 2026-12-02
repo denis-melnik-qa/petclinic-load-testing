@@ -2,6 +2,21 @@
 
 What was run and what came out. Method, criteria and terms (Lmax, L0, VU) are in [methodology.md](methodology.md). All numbers come from a 6 GB single-machine lab and are not absolute performance figures. Test dates: 14-20 November 2026.
 
+## Chapters
+
+- [1. Summary](#1-summary)
+- [2. Capacity test (step load)](#2-capacity-test-step-load)
+  - [2.1 Scenario](#21-scenario)
+  - [2.2 Results](#22-results)
+  - [2.3 Confirmation at Lmax](#23-confirmation-at-lmax)
+  - [2.4 Observations](#24-observations)
+- [3. Soak test](#3-soak-test)
+  - [3.1 Scenario](#31-scenario)
+  - [3.2 Results by criterion](#32-results-by-criterion)
+  - [3.3 Notes](#33-notes)
+- [4. Soak with index (search by last name)](#4-soak-with-index-search-by-last-name)
+- [5. CI smoke test](#5-ci-smoke-test)
+
 ## 1. Summary
 
 | Test | Result |
