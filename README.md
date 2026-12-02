@@ -6,6 +6,8 @@ A single-machine load-testing lab: Spring PetClinic + PostgreSQL in Docker Compo
 
 The point of the project is the method: acceptance criteria fixed before the runs, warm-up and data cleanup before every test, a control request, and evidence kept in the repository. The numbers come from a 6 GB laptop and are not absolute performance figures.
 
+![Test bench architecture](docs/architecture.png)
+
 ## Key results
 
 - **Capacity:** Lmax = 70 virtual users, L0 = 80 (first step that breaks p95 <= 1000 ms). Throughput peaks at about 157 req/s around 60 users. A 10-minute confirmation run at 70 users gave p95 851 ms and 0% errors.
