@@ -1,6 +1,6 @@
 # Load testing methodology: PetClinic lab
 
-Version 1.0. Results are in [report.md](report.md).
+Version 1.0. Results of tests are in [report.md](report.md).
 
 ## 1. Terms
 
