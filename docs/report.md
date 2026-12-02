@@ -1,6 +1,6 @@
 # Test report: PetClinic lab
 
-What was run and what came out. Method, criteria and terms (Lmax, L0, VU) are in [methodology.md](methodology.md). All numbers come from a 6 GB single-machine lab and are not absolute performance figures. Test dates: 14-20 November 2026.
+What was run and what came out. Method, criteria and terms (Lmax, L0, VU) are in [methodology.md](methodology.md). All numbers come from a 6 GB single-machine lab and are not absolute performance figures.
 
 ## Chapters
 
@@ -10,11 +10,16 @@ What was run and what came out. Method, criteria and terms (Lmax, L0, VU) are in
   - [2.2 Results](#22-results)
   - [2.3 Confirmation at Lmax](#23-confirmation-at-lmax)
   - [2.4 Observations](#24-observations)
+  - [2.5 Screenshots](#25-grafana-screenshots)
 - [3. Soak test](#3-soak-test)
   - [3.1 Scenario](#31-scenario)
   - [3.2 Results by criterion](#32-results-by-criterion)
   - [3.3 Notes](#33-notes)
+  - [3.4 Screenshots](#34-grafana-screenshots)
 - [4. Soak with index (search by last name)](#4-soak-with-index-search-by-last-name)
+  - [4.1 Scenario](#41-scenario)
+  - [4.2 Results](#42-results)
+  - [4.3 Screenshots](#43-grafana-screenshots)
 - [5. CI smoke test](#5-ci-smoke-test)
 
 ## 1. Summary
@@ -72,16 +77,13 @@ The search request `GET /owners` is the slowest: p95 1176 ms, which exceeds 1 s 
 - From about 40 VU, the application and the database together use about 180% of the 2 CPU cores available to Docker. This is a combined figure seen in Grafana, not a JMeter metric. It points to CPU saturation of the whole host.
 - JMeter reports about 157 req/s while the server-side request rate is roughly 1.4 times higher. This was attributed to redirects after POST and was not re-verified.
 
-<details>
-<summary>📊 Grafana screenshots: capacity test and confirmation run</summary>
+### 2.5 Grafana screenshots
 
 ![Capacity test: requests per second and average response time](capacity/capacity_rps_avg.PNG)
 ![Capacity test: p95 and 5xx](capacity/capacity_p95_5xx.PNG)
 ![Capacity test: application](capacity/capacity_app.PNG)
 ![Capacity test: database](capacity/capacity_db.PNG)
 ![Confirmation run at 70 VU](confirm/confirm_rps_avg_time.PNG)
-
-</details>
 
 ## 3. Soak test
 
@@ -110,16 +112,16 @@ The search request `GET /owners` is the slowest: p95 1176 ms, which exceeds 1 s 
 - Without the index, throughput also stepped down at about 52 minutes, from roughly 235 to 205 req/s. CPU stayed near 180% of 2 cores, but the database's share grew and the number of PostgreSQL connections started to fluctuate (11 to 18, previously constant at 11). This matches the count query switching to a parallel sequential scan (the plan before the index in section 4 is a `Parallel Seq Scan`). The switch itself was not confirmed.
 - Each run had one short stall (about 97 minutes into the first run, about 12 minutes into the second, approximate): roughly 50 to 130 requests took over 3 s, maximum 6 to 7 s, about one request per VU. GC pauses were at most 0.25 s, there was no restart, and checkpoints ran about every 5 minutes with `sync` of about 1 s or less, so none of these explains it. The cause was not identified.
 
-<details>
-<summary>📊 Grafana screenshots: soak without index</summary>
+### 3.4 Grafana screenshots
 
 ![Soak without index: RPS and average response time](soak/withoutIndexes/soak_woi_rps_avg.PNG)
 ![Soak without index: p95 and 5xx](soak/withoutIndexes/soak_woi_p95_5xx.PNG)
 ![Soak without index: application](soak/withoutIndexes/soak_woi_app.PNG)
 ![Soak without index: database](soak/withoutIndexes/soak_woi_db.PNG)
-</details>
 
 ## 4. Soak with index (search by last name)
+
+### 4.1 Scenario
 
 The same soak scenario as in section 3, repeated after adding one index. The index was added on this lab setup to see how the system behaves under long load with it; this is not a defect report on PetClinic.
 
@@ -137,7 +139,9 @@ CREATE INDEX idx_owners_last_name_pattern ON owners (last_name text_pattern_ops)
 
 A plain btree index `idx_owners_last_name` already existed, but the planner still chose a sequential scan: `LIKE 'prefix%'` needs `text_pattern_ops` unless the collation is "C".
 
-**Comparison.** Two 2-hour soak runs at 56 VU on the same starting data (about 100k owners and 200k visits after `db/cleanup.sh`), cleaned and warmed up before each, `pg_stat_statements` reset before each, browser closed (as recorded in `docs/index-experiment.txt`). The "after" run ended with a larger table (403k owners against 316k) and still did better.
+### 4.2 Results
+
+**Comparison.** The "after" run ended with a larger table (403k owners against 316k) and still did better.
 
 | Parameter | Without index | With index |
 |---|---:|---:|
@@ -153,15 +157,12 @@ A plain btree index `idx_owners_last_name` already existed, but the planner stil
 
 **Caveats.** `GET /owners` is still the slowest request (avg 247 ms in the indexed soak) although the database now spends about 0.14 ms on it. The rest is most likely application time and waiting for CPU on the shared machine (hypothesis, not verified). Both runs lasted 120 minutes, but the table grew differently during them. A shorter pair of 10-minute runs at 70 VU is in `docs/index-experiment_10min.txt`.
 
-<details>
-<summary>📊 Grafana screenshots: soak with index</summary>
+### 4.3 Grafana screenshots
 
 ![Soak with index: RPS and average response time](soak/withIndexes/soak_wi_rps_avg.PNG)
 ![Soak with index: p95 and 5xx](soak/withIndexes/soak_wi_p95_5xx.PNG)
 ![Soak with index: application](soak/withIndexes/soak_wi_app.PNG)
 ![Soak with index: database](soak/withIndexes/soak_wi_db.PNG)
-
-</details>
 
 ## 5. CI smoke test
 
