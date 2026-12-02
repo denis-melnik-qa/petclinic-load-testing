@@ -29,7 +29,8 @@ The point of the project is the method: acceptance criteria fixed before the run
 
 The full list is in [docs/methodology.md](docs/methodology.md#9-limitations-and-risks).
 
-## How to run
+<details>
+<summary><h2>How to run</h2></summary>
 
 Requirements: Docker Desktop (WSL2), Bash with `awk` and `curl` (Git Bash on Windows), JMeter 5.6.3. `jmeter/petclinic_capacity.jmx` also needs the **Custom Thread Groups** plugin (for Ultimate Thread Group).
 
@@ -71,8 +72,9 @@ jmeter/summarize_labels.sh results/soak.jtl 0 1800 # first 30 minutes
 
 Stop with `docker compose stop`. Do not use `down` or `-v`: Prometheus has no volume, so `down` erases the metric history, and `-v` deletes the database and Grafana data.
 
+</details>
 <details>
-<summary>Repository layout</summary>
+<summary><h2>Repository layout</h2></summary>
 
 | Path | Purpose |
 |---|---|
