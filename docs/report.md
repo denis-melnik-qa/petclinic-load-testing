@@ -58,7 +58,7 @@ The search request `GET /owners` is the slowest: p95 1176 ms, which exceeds 1 s 
 - JMeter reports about 157 req/s while the server-side request rate is roughly 1.4 times higher. This was attributed to redirects after POST and was not re-verified.
 
 <details>
-<summary>Grafana screenshots: capacity test and confirmation run</summary>
+<summary>📊 Grafana screenshots: capacity test and confirmation run</summary>
 
 ![Capacity test: requests per second and average response time](capacity/capacity_rps_avg.PNG)
 ![Capacity test: p95 and 5xx](capacity/capacity_p95_5xx.PNG)
@@ -96,23 +96,12 @@ The search request `GET /owners` is the slowest: p95 1176 ms, which exceeds 1 s 
 - Each run had one short stall (about 97 minutes into the first run, about 12 minutes into the second, approximate): roughly 50 to 130 requests took over 3 s, maximum 6 to 7 s, about one request per VU. GC pauses were at most 0.25 s, there was no restart, and checkpoints ran about every 5 minutes with `sync` of about 1 s or less, so none of these explains it. The cause was not identified.
 
 <details>
-<summary>Grafana screenshots: soak without index</summary>
+<summary>📊 Grafana screenshots: soak without index</summary>
 
 ![Soak without index: RPS and average response time](soak/withoutIndexes/soak_woi_rps_avg.PNG)
 ![Soak without index: p95 and 5xx](soak/withoutIndexes/soak_woi_p95_5xx.PNG)
 ![Soak without index: application](soak/withoutIndexes/soak_woi_app.PNG)
 ![Soak without index: database](soak/withoutIndexes/soak_woi_db.PNG)
-
-</details>
-
-<details>
-<summary>Grafana screenshots: soak with index</summary>
-
-![Soak with index: RPS and average response time](soak/withIndexes/soak_wi_rps_avg.PNG)
-![Soak with index: p95 and 5xx](soak/withIndexes/soak_wi_p95_5xx.PNG)
-![Soak with index: application](soak/withIndexes/soak_wi_app.PNG)
-![Soak with index: database](soak/withIndexes/soak_wi_db.PNG)
-
 </details>
 
 ## 4. Soak with index (search by last name)
@@ -148,6 +137,16 @@ A plain btree index `idx_owners_last_name` already existed, but the planner stil
 | count query, buffers per call | about 2,138 | about 108 |
 
 **Caveats.** `GET /owners` is still the slowest request (avg 247 ms in the indexed soak) although the database now spends about 0.14 ms on it. The rest is most likely application time and waiting for CPU on the shared machine (hypothesis, not verified). Both runs lasted 120 minutes, but the table grew differently during them. A shorter pair of 10-minute runs at 70 VU is in `docs/index-experiment_10min.txt`.
+
+<details>
+<summary>📊 Grafana screenshots: soak with index</summary>
+
+![Soak with index: RPS and average response time](soak/withIndexes/soak_wi_rps_avg.PNG)
+![Soak with index: p95 and 5xx](soak/withIndexes/soak_wi_p95_5xx.PNG)
+![Soak with index: application](soak/withIndexes/soak_wi_app.PNG)
+![Soak with index: database](soak/withIndexes/soak_wi_db.PNG)
+
+</details>
 
 ## 5. CI smoke test
 
