@@ -4,7 +4,7 @@
 
 A single-machine load-testing lab: Spring PetClinic + PostgreSQL in Docker Compose, tested with JMeter and monitored with Prometheus and Grafana. It contains a step-load capacity test, a 2-hour soak test, a repeat of the soak with an added index and a GitHub Actions smoke test.
 
-The point of the project is the method: acceptance criteria fixed before the runs, warm-up and data cleanup before every test, a control request, and evidence kept in the repository. The numbers come from a 6 GB laptop and are not absolute performance figures.
+I built this project to practise tools I have used at work (JMeter, Grafana, Prometheus, PostgreSQL) and to get hands-on experience with tools that were new to me (Docker and CI in GitHub Actions). The tests follow a documented method: acceptance criteria fixed before the runs, warm-up and data cleanup before every test, a control request, and evidence kept in the repository. The numbers come from a 6 GB laptop and are not absolute performance figures.
 
 ![Test bench architecture](docs/architecture.png)
 
