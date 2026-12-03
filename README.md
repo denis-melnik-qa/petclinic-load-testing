@@ -10,6 +10,13 @@ I built this project to practise tools I have used at work (JMeter, Grafana, Pro
 
 *Jmeter on the host drives the app over HTTP. The app talks to PostgreSQL over JDBC. Prometheus scrapes the app and postgres-exporter, Grafana reads from Prometheus.*
 
+## Documents
+
+| Document | What it is |
+|---|---|
+| [docs/methodology.md](docs/methodology.md) | goals, scope and risks, test types, acceptance criteria, test bench, load model, test data, monitoring |
+| [docs/report.md](docs/report.md) | scenarios, requests, tables, screenshots and results of every test run |
+
 ## Key results
 
 - **Capacity:** Lmax = 70 virtual users, L0 = 80 (first step that breaks p95 <= 1000 ms). Throughput peaks at about 157 req/s around 60 users. A 10-minute confirmation run at 70 users gave p95 851 ms and 0% errors.
@@ -19,13 +26,6 @@ I built this project to practise tools I have used at work (JMeter, Grafana, Pro
 - **CI:** a 3-minute JMeter smoke test triggered on every push to `main`, with a pass/fail check on p95 and errors.
 
 Detailed results for each test are in [docs/report.md](docs/report.md).
-
-## Documents
-
-| Document | What it is |
-|---|---|
-| [docs/methodology.md](docs/methodology.md) | goals, scope and risks, test types, acceptance criteria, test bench, load model, test data, monitoring |
-| [docs/report.md](docs/report.md) | scenarios, requests, tables, screenshots and results of every test run |
 
 ## Limitations
 
