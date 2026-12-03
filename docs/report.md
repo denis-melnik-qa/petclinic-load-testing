@@ -30,7 +30,7 @@ What was run and what came out. Method, criteria and terms (Lmax, L0, VU) are in
 | Confirmation (70 VU, 10 min) | 167 req/s, p95 851 ms, 0% errors; criteria met |
 | Soak, baseline without index (56 VU, 2 h) | 0 errors; heap stable; HikariCP `pending` grew (criterion 4 not met); throughput fell from 167 to 123 req/s |
 | Soak with index (56 VU, 2 h) | 0 errors; heap stable; `pending` on a plateau; throughput about 207 req/s throughout |
-| Comparison of the two soak runs | count query of the owner search: mean 66.44 ms to 0.14 ms; total database time for it 14,217 s to 42.9 s |
+| Comparison of the two soak runs | count query of the owner search: mean 66.44 ms to 0.14 ms; total database time for it 14 217 s to 42.9 s |
 | CI smoke (30 VU, 3 min) | p95 14 ms and 66 ms in two runs; used as a pass/fail check, not a measurement |
 
 ## 2. Capacity test (step load)
@@ -152,7 +152,7 @@ A plain btree index `idx_owners_last_name` already existed, but the planner stil
 | p99, first to last, ms | 879 to 1154 | 747 to 607 |
 | `GET /owners` p95, first to last, ms | 783 to 792 | 520 to 523 |
 | count query, mean ms | 66.44 | 0.14 |
-| count query, total DB time | 14,217 s | 42.9 s |
+| count query, total DB time | 14 217 s | 42.9 s |
 | count query, buffers per call | about 2,138 | about 108 |
 
 **Caveats.** `GET /owners` is still the slowest request (avg 247 ms in the indexed soak) although the database now spends about 0.14 ms on it. The rest is most likely application time and waiting for CPU on the shared machine (hypothesis, not verified). Both runs lasted 120 minutes, but the table grew differently during them. A shorter pair of 10-minute runs at 70 VU is in `docs/index-experiment_10min.txt`.
