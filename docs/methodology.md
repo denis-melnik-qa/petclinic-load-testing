@@ -44,7 +44,7 @@ Version 1.0. Results of tests are in [report.md](report.md).
 - check stability for 2 hours at 80% of Lmax;
 - investigate the main source of degradation found, add an index for it and repeat the soak to compare the two runs.
 
-**Goal of the project itself:** to practise and show the method end to end. The numbers describe this stand only.
+**Goal of the project itself:** to practise JMeter, Grafana, Prometheus and PostgreSQL, and to get hands-on experience with Docker and CI in GitHub Actions, using a documented test method. The numbers describe this stand only.
 
 ## 3. System under test
 
