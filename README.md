@@ -16,14 +16,16 @@ I built this project to practise tools I have used at work (JMeter, Grafana, Pro
 - **Bottleneck:** application and database together use about 180% of the 2 CPU cores available to Docker. This points to CPU saturation of the whole host.
 - **Soak (2 h, 56 users = 80% of Lmax):** 0 errors in both runs. Without an index on `owners.last_name` the system degraded steadily (throughput 167 to 123 req/s at constant load).
 - **Soak with index:** one `text_pattern_ops` index cut the owner-search count query from 66 ms to 0.14 ms (mean over the run) and kept throughput at about 207 req/s for the whole soak.
-- **CI:** a 3-minute JMeter smoke test on every push to `main`, with a pass/fail check on p95 and errors.
+- **CI:** a 3-minute JMeter smoke test triggered on every push to `main`, with a pass/fail check on p95 and errors.
+
+Detailed results for each test are in [docs/report.md](docs/report.md).
 
 ## Documents
 
 | Document | What it is |
 |---|---|
 | [docs/methodology.md](docs/methodology.md) | goals, scope and risks, test types, acceptance criteria, test bench, load model, test data, monitoring |
-| [docs/report.md](docs/report.md) | what was run and what came out: scenarios, requests, tables, screenshots |
+| [docs/report.md](docs/report.md) | scenarios, requests, tables, screenshots and results of every test run |
 
 ## Limitations
 
@@ -31,7 +33,7 @@ I built this project to practise tools I have used at work (JMeter, Grafana, Pro
 - Single runs, no confidence intervals. PetClinic and the monitoring images are not pinned.
 - Grafana alerting is disabled to save memory. In CI there is no HTML report and no monitoring stack.
 
-The full list is in [docs/methodology.md](docs/methodology.md#9-limitations-and-risks).
+The full list is in [docs/methodology.md - Limitations and risks](docs/methodology.md#9-limitations-and-risks).
 
 <details>
 <summary><h2>How to run</h2></summary>
