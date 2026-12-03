@@ -19,10 +19,10 @@ I built this project to practise tools I have used at work (JMeter, Grafana, Pro
 
 ## Key results
 
-- **Capacity:** Lmax = 70 virtual users, L0 = 80 (first step that breaks p95 <= 1000 ms). Throughput peaks at about 157 req/s around 60 users. A 10-minute confirmation run at 70 users gave p95 851 ms and 0% errors.
+- **Capacity:** Lmax = 70 virtual users, L0 = 80 (first step that breaks p95 <= 1000 ms). Throughput peaks at about 157 req/s around 60 users. A 10-minute confirmation run at 70 users gave p95 851 ms and 0% errors; criteria met.
 - **Bottleneck:** application and database together use about 180% of the 2 CPU cores available to Docker. This points to CPU saturation of the whole host.
-- **Soak (2 h, 56 users = 80% of Lmax):** 0 errors in both runs. Without an index on `owners.last_name` the system degraded steadily (throughput 167 to 123 req/s at constant load).
-- **Soak with index:** one `text_pattern_ops` index cut the owner-search count query from 66 ms to 0.14 ms (mean over the run) and kept throughput at about 207 req/s for the whole soak.
+- **Soak (2 h, 56 users = 80% of Lmax):** 0 errors in both runs. Without an index on `owners.last_name` the system degraded steadily (throughput 167 to 123 req/s at constant load) and the HikariCP `pending` mean per 30-min window grew from 11.7 to 26.3; criterion was not met.
+- **Soak with index:** one `text_pattern_ops` index cut the owner-search count query from 66 ms to 0.14 ms (mean over the run) and kept throughput at about 207 req/s for the whole soak on the larger table (403k owners against 316k); criteria met.
 - **CI:** a 3-minute JMeter smoke test triggered on every push to `main`, with a pass/fail check on p95 and errors.
 
 Detailed results for each test are in [docs/report.md](docs/report.md).
