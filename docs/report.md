@@ -74,7 +74,7 @@ The search request `GET /owners` is the slowest: p95 1176 ms, which exceeds 1 s 
 
 ### 2.4 Observations
 
-- From about 40 VU, the application and the database together use about 180% of the 2 CPU cores available to Docker. This is a combined figure seen in Grafana, not a JMeter metric. It points to CPU saturation of the whole host.
+- From about 40 VU, the application and the database together use about 180% of the 2 CPU cores available to Docker. It points to CPU saturation of the whole host.
 - JMeter reports about 157 req/s while the server-side request rate is roughly 1.4 times higher. This was attributed to redirects after POST and was not re-verified.
 
 ### 2.5 Grafana screenshots
